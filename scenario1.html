@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile { height: 120px; border-radius: 10px; color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; }
+  .tile:hover { transform: scale(1.05); }
+  #box { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; }
+  .hidden { display: none !important; }
+  #close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 35px; cursor: pointer; }
+  #big { width: 300px; height: 220px; border-radius: 12px; color: #fff; font-weight: bold; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+
+<div class="grid">
+  <div class="tile" style="background: linear-gradient(#4facfe, #00f2fe);">Mountain</div>
+  <div class="tile" style="background: linear-gradient(#f6d365, #fda085);">Beach</div>
+  <div class="tile" style="background: linear-gradient(#43e97b, #38f9d7);">Forest</div>
+  <div class="tile" style="background: linear-gradient(#fa709a, #fee140);">Desert</div>
+  <div class="tile" style="background: linear-gradient(#667eea, #764ba2);">City</div>
+  <div class="tile" style="background: linear-gradient(#30cfd0, #330867);">Lake</div>
+</div>
+
+<div id="box" class="hidden">
+  <span id="close">&times;</span>
+  <div id="big"></div>
+</div>
+
+<script>
+  const tiles = document.querySelectorAll('.tile'), box = document.getElementById('box'), big = document.getElementById('big');
+
+  for (let i = 0; i < tiles.length; i++) {
+    tiles[i].onclick = () => {
+      big.textContent = tiles[i].textContent;
+      big.style.background = tiles[i].style.background;
+      box.classList.remove('hidden');
+    };
+  }
+
+  document.getElementById('close').onclick = () => box.classList.add('hidden');
+  box.onclick = (e) => { if (e.target === box) box.classList.add('hidden'); };
+  document.onkeydown = (e) => { if (e.key === 'Escape') box.classList.add('hidden'); };
+</script>
+
+</body>
+</html>
